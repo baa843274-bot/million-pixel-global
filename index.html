@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Million Pixel Global</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101522;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:35px 15px}
+h1{font-size:clamp(30px,7vw,48px);margin:10px}
+h1 span{color:#38d9ff}
+p{color:#b8c4d9;line-height:1.6}
+.btn{
+ display:inline-block;background:#38d9ff;color:#101522;
+ padding:13px 23px;border-radius:9px;
+ text-decoration:none;font-weight:bold;margin:12px;
+}
+.board{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:4px;max-width:650px;
+ margin:25px auto;padding:12px;
+ background:#202b40;border-radius:12px;
+}
+.pixel{
+ aspect-ratio:1;background:#33445f;
+ border:1px solid #526784;border-radius:3px;
+ cursor:pointer;display:flex;align-items:center;
+ justify-content:center;font-size:clamp(8px,2vw,15px);
+ color:#b8c4d9;
+}
+.pixel:hover{background:#1687a8;color:white}
+section{padding:20px}
+footer{padding:25px;color:#8492a8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Million <span>Pixel</span> Global</h1>
+<p>One Pixel. One Dream. One Global Community.</p>
+<a class="btn" href="#board">Explore the Pixel Wall</a>
+</header>
+
+<section>
+<h2>The Global Pixel Wall</h2>
+<p>Discover a new space for brands, creators and dreamers.</p>
+<div class="board" id="board"></div>
+<p id="status">100 pixel spaces in this preview</p>
+</section>
+
+<section>
+<h2>Own Your Space</h2>
+<p>Show your brand to the world.</p>
+<p>Advertising spaces are coming soon.</p>
+<a class="btn" href="mailto:hello@example.com">
+Contact Us
+</a>
+</section>
+
+<footer>
+<p>Million Pixel Global © 2026</p>
+<p>A global pixel advertising project.</p>
+</footer>
+
+<script>
+const board=document.getElementById("board");
+for(let i=1;i<=100;i++){
+ const pixel=document.createElement("div");
+ pixel.className="pixel";
+ pixel.textContent=i;
+ pixel.title="Pixel space "+i;
+ pixel.onclick=()=>{
+  document.getElementById("status").textContent=
+  "You selected pixel space "+i;
+ };
+ board.appendChild(pixel);
+}
+</script>
+
+</body>
+</html>
